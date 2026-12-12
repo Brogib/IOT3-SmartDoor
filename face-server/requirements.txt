@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+deepface
+tf-keras
+opencv-python
+numpy
+paho-mqtt>=2.0
+requests
