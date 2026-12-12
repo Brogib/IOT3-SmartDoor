@@ -37,7 +37,7 @@ Device states:
 | Wrong PIN or unknown face          | Red            | `Akses Ditolak`    | Two falling tones   |
 | Three wrong PINs in a row          | Alarm (blinking) | `AUTO EMERGENCY` + countdown | Beeps every second |
 
-## 2. Hardware Implementation
+## 2. Implementation
 
 ### Materials
 | No. | Component / Tool                     | Qty  | Purpose                                         |
@@ -82,7 +82,7 @@ Physical:
 <img width="1200" height="1288" alt="WhatsApp Image 2026-12-11 at 21 07 43" src="https://github.com/user-attachments/assets/398e1823-acd0-4444-a33b-5a800964d26a" />
 
 
-## 3. Software implementation
+##Software implementation
 
 ### Libraries Used
 
@@ -180,7 +180,7 @@ MQTT topics (broker `broker.hivemq.com:1883`):
    python client_pintu.py jaga
    ```
 
-## 4. Testing and Evaluation
+## 3. Testing and Evaluation
 ### Test Case
 We tested everything on the real circuit, not a simulator.
 
@@ -205,7 +205,7 @@ Things that still need work:
 - The MQTT broker is public and has no password
 - There is no real lock yet. For now the door open is just the green LED and the LCD message
 
-## 5. Conclusion and Future Work
+## 4. Conclusion and Future Work
 ### Conclusion
 We built a smart door on the ESP32 that open with a PIN or face recognition.Well, In our tests the correct PIN always worked, the 30 second lock after 3 wrong PIN worked, unregistered face were alwaays rejecte and standby followed the 5 cm and 5 second settings. Using 4 tasks, 2 queues, a mutex and 4 timers kept the device responsive, and MQTT let us move the face recognition to the laptop.
 
@@ -215,3 +215,15 @@ We built a smart door on the ESP32 that open with a PIN or face recognition.Well
 - Register more face photos from different angles and lighting
 - Use real deep sleep.
 - Use a private MQTT broker with a password and TLS.
+
+## 6. References
+- DigiLab DTE, "Module 1: Introduction to SMP with RTOS," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-1-introduction-to-smp-with-rtos.[Accessed: Dec. 12, 2026].
+- DigiLab DTE, "Module 2: Task Management," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-2-task-management. [Accessed: Dec. 12, 2026].
+- DigiLab DTE, "Module 3: Memory Management Queue," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-3-memory-management-queue. [Accessed: Dec. 12, 2026].
+- DigiLab DTE, "Module 4: Deadlock & Synchronization," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-4-deadlock-synchronization. [Accessed: Dec. 12, 2026].
+- DigiLab DTE, "Module 5: Software Timer," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-5-software-timer. [Accessed: Dec. 12, 2026].
+- DigiLab DTE, "Module 7: MQTT, HTTP, WiFi," Internet of Things. [Online]. Available: https://learn.digilabdte.com/books/internet-of-things/chapter/module-7-mqtt-http-wifi. [Accessed: Dec. 12, 2026].
+- Espressif Systems, "ESP32 Series Datasheet." [Online]. Available: https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf [Accessed: Dec. 12, 2026].
+- FreeRTOS, "FreeRTOS Documentation." [Online]. Available: https://www.freertos.org/. [Accessed: Dec. 12, 2026].
+- N. O'Leary, "PubSubClient: Arduino Client for MQTT," GitHub. [Online]. Available: https://github.com/knolleary/pubsubclient. [Accessed: Dec. 12, 2026].
+- HiveMQ, "Public MQTT Broker." [Online]. Available: https://www.hivemq.com/mqtt/public-mqtt-broker/. [Accessed: Dec. 12, 2026].
